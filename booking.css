@@ -1,0 +1,180 @@
+/* ==========================================================================
+   LUMIÈRE SPA & BEAUTY — booking.css
+   Wizard de agendamento · confirmação · meus agendamentos · timeline
+   ========================================================================== */
+
+/* ---------------- Stepper ---------------- */
+
+.booking-shell{ max-width: 780px; margin: 0 auto; }
+
+.stepper{ display:flex; justify-content:space-between; margin-bottom:48px; position:relative; }
+.stepper::before{
+  content:''; position:absolute; top:19px; left:0; right:0; height:2px; background: var(--line); z-index:0;
+}
+.step-item{ display:flex; flex-direction:column; align-items:center; gap:9px; position:relative; z-index:1; flex:1; }
+.step-num{
+  width:40px; height:40px; border-radius:50%; background:#fff; border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color: var(--text-soft);
+  transition: all .3s var(--ease);
+}
+.step-label{ font-size:11.5px; font-weight:600; color: var(--text-soft); text-align:center; }
+.step-item.active .step-num{ background: var(--pink); border-color: var(--pink); color:#fff; }
+.step-item.active .step-label{ color: var(--text); }
+.step-item.done .step-num{ background: var(--pink-soft); border-color: var(--pink); color: var(--pink-dark); }
+
+/* ---------------- Panel ---------------- */
+
+.booking-panel{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-lg); padding: 40px 44px; box-shadow: var(--shadow-sm); }
+.booking-panel h2{ font-size:26px; margin-bottom:6px; }
+.booking-panel .panel-sub{ color: var(--text-soft); font-size:14px; margin-bottom:32px; }
+
+.booking-nav{ display:flex; align-items:center; margin-top:36px; padding-top:28px; border-top:1px solid var(--line); }
+.booking-nav .spacer{ flex:1; }
+
+/* ---------------- Etapa 1: Serviço ---------------- */
+
+.pick-grid{ display:flex; flex-direction:column; gap:12px; max-height:460px; overflow-y:auto; padding-right:4px; }
+.pick-card{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding: 17px 20px; border:1.5px solid var(--line); border-radius: var(--radius);
+  cursor:pointer; transition: all .2s var(--ease);
+}
+.pick-card:hover{ border-color: var(--pink); background: var(--pink-pale); }
+.pick-card.selected{ border-color: var(--pink); background: var(--pink-pale); }
+.pick-card .pc-title{ font-weight:600; font-size:15px; }
+.pick-card .pc-meta{ font-size:12px; color: var(--text-soft); margin-top:2px; }
+.pick-card .pc-price{ font-weight:700; color: var(--pink-dark); font-family: var(--font-head); font-size:17px; }
+.pick-card .pc-check{ width:22px; height:22px; border-radius:50%; background: var(--pink); color:#fff; display:flex; align-items:center; justify-content:center; }
+
+/* ---------------- Etapa 2: Profissional ---------------- */
+
+.pro-pick-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+.pro-pick-card{
+  border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; text-align:center;
+  cursor:pointer; transition: all .2s var(--ease); position:relative;
+}
+.pro-pick-card:hover{ border-color: var(--pink); background: var(--pink-pale); }
+.pro-pick-card.selected{ border-color: var(--pink); background: var(--pink-pale); }
+.pro-pick-card .ppc-avatar{
+  width:60px; height:60px; border-radius:50%; background: var(--pink-soft); color: var(--pink-dark);
+  display:flex; align-items:center; justify-content:center; margin: 0 auto 12px;
+  font-family: var(--font-head); font-size:22px; font-weight:700;
+}
+.pro-pick-card .ppc-name{ font-weight:600; font-size:14.5px; }
+.pro-pick-card .ppc-spec{ font-size:11.5px; color: var(--text-soft); margin-top:3px; }
+.pro-pick-card .ppc-check{
+  position:absolute; top:12px; right:12px; width:20px; height:20px; border-radius:50%;
+  background: var(--pink); color:#fff; display:flex; align-items:center; justify-content:center;
+}
+
+/* ---------------- Etapa 3: Calendário ---------------- */
+
+.calendar-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.calendar-head button{
+  width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; color: var(--text);
+}
+.calendar-head button:hover:not(:disabled){ background: var(--pink-pale); border-color: var(--pink); }
+.calendar-head button:disabled{ opacity:.35; cursor:not-allowed; }
+.calendar-head button svg{ width:16px; height:16px; }
+.cal-month{ font-family: var(--font-head); font-size:19px; font-weight:700; }
+
+.calendar-grid{ display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; }
+.cal-dow{ text-align:center; font-size:11px; font-weight:700; color: var(--text-soft); padding-bottom:8px; text-transform:uppercase; }
+.cal-day{
+  aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+  border-radius: 10px; font-size:13.5px; font-weight:500; cursor:pointer;
+  transition: all .15s var(--ease); color: var(--text);
+}
+.cal-day:hover:not(.disabled):not(.empty){ background: var(--pink-pale); }
+.cal-day.empty{ cursor:default; }
+.cal-day.disabled{ color:#D8CDC9; cursor:not-allowed; text-decoration: line-through; }
+.cal-day.selected{ background: var(--pink); color:#fff; font-weight:700; }
+.cal-day.today:not(.selected){ border: 1.5px solid var(--pink); }
+
+.calendar-legend{ display:flex; gap:20px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line); flex-wrap:wrap; }
+.calendar-legend span{ display:flex; align-items:center; gap:7px; font-size:12px; color: var(--text-soft); }
+.lg-dot{ width:9px; height:9px; border-radius:3px; }
+.lg-avail{ background: var(--pink); }
+.lg-unavail{ background:#D8CDC9; }
+
+/* ---------------- Etapa 4: Horário ---------------- */
+
+.slots-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; }
+.slot-btn{
+  padding: 13px 6px; border-radius: var(--radius-sm); border:1.5px solid var(--line);
+  font-size:13.5px; font-weight:600; color: var(--text); transition: all .2s var(--ease);
+}
+.slot-btn:hover:not(:disabled){ border-color: var(--pink); background: var(--pink-pale); }
+.slot-btn.selected{ background: var(--pink); border-color: var(--pink); color:#fff; }
+.slot-btn:disabled{ background: var(--cream); color:#C9BDBA; text-decoration:line-through; cursor:not-allowed; border-color: var(--line); }
+
+/* ---------------- Etapa 6: Resumo ---------------- */
+
+.summary-box{ background: var(--pink-pale); border-radius: var(--radius); padding: 26px 28px; }
+.summary-row{ display:flex; align-items:center; justify-content:space-between; padding: 11px 0; border-bottom:1px solid rgba(217,143,163,0.22); }
+.summary-row:last-child{ border-bottom:none; }
+.summary-row .sr-label{ font-size:12.5px; color: var(--text-soft); font-weight:600; }
+.summary-row .sr-value{ font-size:14.5px; font-weight:700; color: var(--text); }
+.summary-row.total .sr-label, .summary-row.total .sr-value{ font-size:17px; }
+.summary-row.total .sr-value{ font-family: var(--font-head); color: var(--pink-dark); }
+
+/* ---------------- Confirmação ---------------- */
+
+.confirm-wrap{ max-width: 560px; margin: 60px auto 100px; text-align:center; }
+.confirm-icon{
+  width:84px; height:84px; border-radius:50%; background: var(--pink-pale); color: var(--pink-dark);
+  display:flex; align-items:center; justify-content:center; margin: 0 auto 26px;
+}
+.confirm-icon svg{ width:38px; height:38px; }
+.confirm-wrap h1{ font-size:32px; margin-bottom:10px; }
+.confirm-msg{ color: var(--text-soft); font-size:15px; margin-bottom:26px; }
+.confirm-code{
+  display:inline-block; background: var(--cream); padding: 10px 22px; border-radius:999px;
+  font-family: var(--font-body); font-weight:700; letter-spacing:.06em; font-size:14px; color: var(--pink-dark);
+  margin-bottom:30px;
+}
+.confirm-actions{ display:flex; gap:14px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+
+/* ---------------- Meus agendamentos ---------------- */
+
+.appt-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
+.appt-filters{ display:flex; gap:8px; flex-wrap:wrap; }
+.appt-filter-btn{
+  padding: 9px 18px; border-radius:999px; border:1.5px solid var(--line);
+  font-size:12.5px; font-weight:600; color: var(--text-soft); transition: all .2s var(--ease);
+}
+.appt-filter-btn:hover{ border-color: var(--pink); color: var(--pink-dark); }
+.appt-filter-btn.active{ background: var(--pink); border-color: var(--pink); color:#fff; }
+
+.appt-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+.appt-card{ background:#fff; border:1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.appt-card:hover{ box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.ac-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.ac-code{ font-size:11px; font-weight:700; letter-spacing:.06em; color: var(--text-soft); }
+.ac-service{ font-family: var(--font-head); font-size:19px; font-weight:700; margin-top:2px; }
+.ac-meta-row{ display:flex; align-items:center; gap:10px; font-size:13px; color: var(--text-soft); margin-bottom:8px; }
+.ac-meta-row svg{ width:15px; height:15px; flex-shrink:0; color: var(--pink); }
+.ac-footer{ display:flex; align-items:center; justify-content:space-between; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.ac-price{ font-family: var(--font-head); font-size:19px; font-weight:700; color: var(--pink-dark); }
+.ac-actions{ display:flex; gap:8px; }
+
+/* ---------------- Timeline (agendamento-detalhes) ---------------- */
+
+.appt-timeline{ position:relative; }
+.at-step{ display:flex; gap:16px; position:relative; padding-bottom:30px; }
+.at-step:last-child{ padding-bottom:0; }
+.at-dot{
+  width:34px; height:34px; border-radius:50%; background: var(--cream); border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; z-index:2; color: var(--text-soft);
+}
+.at-dot svg{ width:15px; height:15px; }
+.at-line{ position:absolute; left:16px; top:34px; bottom:-4px; width:2px; background: var(--line); z-index:1; }
+.at-step:last-child .at-line{ display:none; }
+.at-content strong{ display:block; font-size:14px; font-weight:600; }
+.at-content span{ font-size:12px; color: var(--text-soft); }
+.at-step.done .at-dot{ background: var(--success); border-color: var(--success); color:#fff; }
+.at-step.done .at-line{ background: var(--success); }
+.at-step.current .at-dot{ background: var(--pink); border-color: var(--pink); color:#fff; box-shadow: 0 0 0 5px var(--pink-pale); }
+.at-step.current .at-content strong{ color: var(--pink-dark); }
+.at-step.cancelled .at-dot{ background: var(--danger); border-color: var(--danger); color:#fff; }

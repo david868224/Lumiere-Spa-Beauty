@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="servicos">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Serviços</div>
+      <span class="eyebrow">Os nossos tratamentos</span>
+      <h1>Cuide de si por inteiro</h1>
+      <p class="lead">Do relaxamento à beleza — spa, cabelo, unhas e estética, num só lugar.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="category-tabs" id="category-tabs">
+        <button class="category-tab active" data-cat="Todos">Todos</button>
+        <button class="category-tab" data-cat="Spa">Spa</button>
+        <button class="category-tab" data-cat="Cabelo">Cabelo</button>
+        <button class="category-tab" data-cat="Unhas">Unhas</button>
+        <button class="category-tab" data-cat="Estética">Estética</button>
+      </div>
+
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  initShell('servicos');
+
+  let activeCat = 'Todos';
+
+  function renderServices(){
+    const all = DB.get('services');
+    const list = activeCat === 'Todos' ? all : all.filter(s => s.categoria === activeCat);
+
+    document.getElementById('services-grid').innerHTML = list.map(s => `
+      <div class="service-card">
+        <div class="sc-icon">${ICONS.sparkle}</div>
+        <div class="sc-body">
+          <h3>${escapeHtml(s.nome)}</h3>
+          <p>${escapeHtml(s.descricao)}</p>
+          <div class="sc-meta"><span>${s.duracao} min</span><span class="sc-price">${fmtKz(s.preco)}</span></div>
+        </div>
+        <div class="sc-cta"><a href="agendamento.html?servico=${s.id}" class="btn btn-outline btn-sm">Agendar</a></div>
+      </div>`).join('');
+  }
+
+  document.querySelectorAll('.category-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.category-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderServices();
+    });
+  });
+
+  renderServices();
+</script>
+</body>
+</html>

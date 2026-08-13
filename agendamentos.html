@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus agendamentos — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="agendamentos">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Meus agendamentos</div>
+      <span class="eyebrow">A sua agenda</span>
+      <h1>Meus agendamentos</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div id="appt-guest" class="empty-state" style="display:none;">
+        <h3>Ainda não iniciou sessão</h3>
+        <p>Entre na sua conta para consultar os seus agendamentos no Lumière.</p>
+        <a href="login.html?next=agendamentos.html" class="btn btn-primary">Entrar na conta</a>
+      </div>
+
+      <div id="appt-content" style="display:none;">
+        <div class="appt-toolbar">
+          <div class="appt-filters">
+            <button type="button" class="appt-filter-btn active" data-filter="todos">Todos</button>
+            <button type="button" class="appt-filter-btn" data-filter="pendente">Pendentes</button>
+            <button type="button" class="appt-filter-btn" data-filter="confirmado">Confirmados</button>
+            <button type="button" class="appt-filter-btn" data-filter="concluido">Concluídos</button>
+            <button type="button" class="appt-filter-btn" data-filter="cancelado">Cancelados</button>
+          </div>
+          <a href="agendamento.html" class="btn btn-primary btn-sm">+ Novo agendamento</a>
+        </div>
+
+        <div class="appt-grid" id="appt-grid"></div>
+        <div class="empty-state" id="appt-empty" style="display:none;">
+          <h3>Nenhum agendamento encontrado</h3>
+          <p>Ainda não tem agendamentos nesta categoria.</p>
+          <a href="agendamento.html" class="btn btn-primary">Marcar agendamento</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="appointments.js"></script>
+<script>
+  initShell('agendamentos');
+  initAppointmentsPage();
+</script>
+</body>
+</html>

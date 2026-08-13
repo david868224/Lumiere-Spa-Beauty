@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="agendamento">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero" style="padding-bottom:44px;">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Agendamento</div>
+      <span class="eyebrow">Reserve o seu momento</span>
+      <h1>Marcar agendamento</h1>
+    </div>
+  </section>
+
+  <section id="booking-section" style="padding-top:56px;">
+    <div class="container">
+      <div class="booking-shell">
+        <div class="stepper" id="stepper-root"></div>
+
+        <div class="booking-panel">
+          <h2 id="panel-title">Escolha o serviço</h2>
+          <p class="panel-sub" id="panel-sub"></p>
+
+          <div id="panel-root"></div>
+
+          <div class="booking-nav">
+            <button type="button" class="btn btn-outline" id="btn-voltar">Voltar</button>
+            <div class="spacer"></div>
+            <button type="button" class="btn btn-primary" id="btn-continuar">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="booking.js"></script>
+<script>
+  initShell('agendamento');
+  initBookingPage();
+</script>
+</body>
+</html>

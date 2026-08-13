@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="login">
+
+<div id="header-root"></div>
+
+<main>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <div class="av-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2Z"/></svg></span>LUMIÈRE</div>
+      <div class="av-quote">
+        <h2>O seu momento de cuidado espera por si.</h2>
+        <p>Aceda à sua conta para consultar os seus agendamentos, editar o seu perfil e reservar o seu próximo tratamento em segundos.</p>
+      </div>
+      <div class="av-stats">
+        <div><strong>4.9</strong><span>Avaliação média</span></div>
+        <div><strong>2.000+</strong><span>Clientes satisfeitas</span></div>
+        <div><strong>4</strong><span>Especialistas dedicadas</span></div>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-form-box">
+        <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Entrar</div>
+        <h1>Bem-vinda de volta</h1>
+        <p class="lead">Entre na sua conta para gerir os seus agendamentos no Lumière.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field" id="field-email">
+            <label for="l-email">E-mail</label>
+            <input type="email" id="l-email" placeholder="o.seu@email.com" autocomplete="email">
+            <span class="error-msg">Introduza um e-mail válido.</span>
+          </div>
+          <div class="field" id="field-senha">
+            <label for="l-senha">Palavra-passe</label>
+            <input type="password" id="l-senha" placeholder="••••••••" autocomplete="current-password">
+            <span class="error-msg">Palavra-passe incorreta.</span>
+          </div>
+
+          <div class="auth-extra">
+            <label class="checkbox-line"><input type="checkbox"> Manter sessão iniciada</label>
+            <a href="#" id="forgot-link">Esqueceu a palavra-passe?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Entrar</button>
+        </form>
+
+        <p class="auth-switch">Ainda não tem conta? <a href="registo.html">Criar conta</a></p>
+
+        <div class="demo-hint">
+          <span>Conta de demonstração: <strong>cliente@lumiere.ao</strong></span>
+          <button type="button" id="fill-demo-btn">Preencher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script>
+  initShell('login');
+  initLoginPage();
+</script>
+</body>
+</html>

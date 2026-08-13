@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profissionais — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="profissionais">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Profissionais</div>
+      <span class="eyebrow">A nossa equipa</span>
+      <h1>Conheça quem cuida de si</h1>
+      <p class="lead">Especialistas dedicadas a proporcionar o melhor cuidado em cada visita.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="pro-grid" id="pro-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  initShell('profissionais');
+
+  const pros = DB.get('professionals');
+  document.getElementById('pro-grid').innerHTML = pros.map(p => `
+    <div class="pro-card">
+      <div class="pc-media"><span class="pc-initials">${initials(p.nome)}</span></div>
+      <div class="pc-body">
+        <h3>${escapeHtml(p.nome)}</h3>
+        <div class="pc-spec">${escapeHtml(p.especialidade)}</div>
+        <div class="pc-rating">${estrelas(p.avaliacao)}<span>${p.avaliacao.toFixed(1)}</span></div>
+        <p class="text-gray" style="font-size:12.5px; margin-bottom:16px;">${escapeHtml(p.descricao)}</p>
+        <a href="agendamento.html?profissional=${p.id}" class="btn btn-outline btn-sm btn-block">Agendar</a>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

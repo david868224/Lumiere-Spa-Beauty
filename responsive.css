@@ -1,0 +1,158 @@
+/* ==========================================================================
+   LUMIÈRE SPA & BEAUTY — responsive.css
+   Testado em: 1440 / 1366 / 1024 / 768 / 480 / 375 / 360
+   ========================================================================== */
+
+/* ---------------- ≤1440px ---------------- */
+@media (max-width: 1440px){
+  .container{ max-width: 1080px; }
+}
+
+/* ---------------- ≤1024px ---------------- */
+@media (max-width: 1024px){
+  .main-nav{ display:none; }
+  .hamburger-btn{ display:flex; }
+  .header-inner{ padding: 0 22px; }
+  .header-actions .desktop-only{ display:none; }
+
+  .hero-grid{ grid-template-columns: 1fr; gap:40px; }
+  .hero-media{ order:-1; max-width:440px; margin:0 auto; }
+  .hero-media .hm-badge{ left:12px; }
+
+  .about-grid{ grid-template-columns: 1fr; gap:40px; }
+  .about-media{ max-width:440px; margin:0 auto; }
+  .about-media .am-badge{ right:12px; }
+
+  .services-grid{ grid-template-columns: 1fr; }
+  .featured-grid{ grid-template-columns: repeat(2, 1fr); }
+  .pro-grid{ grid-template-columns: repeat(2, 1fr); }
+  .testimonials-grid{ grid-template-columns: 1fr; max-width:520px; margin:0 auto; }
+
+  .contact-grid{ grid-template-columns: 1fr; gap:40px; }
+
+  .cta-banner{ flex-direction:column; text-align:center; align-items:center; }
+  .cta-banner .cta-actions{ justify-content:center; }
+
+  .footer-grid{ grid-template-columns: 1.2fr 1fr 1fr; }
+  .footer-col:nth-child(4){ grid-column: 1 / -1; }
+
+  .appt-grid{ grid-template-columns: 1fr; }
+  .detail-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------------- ≤768px ---------------- */
+@media (max-width: 768px){
+  section{ padding: 72px 0; }
+  .container{ padding: 0 20px; }
+
+  .mobile-nav-overlay{
+    display:block; position:fixed; inset:0; z-index:900;
+    background: rgba(63,52,55,0.5); opacity:0; visibility:hidden;
+    transition: opacity .25s var(--ease), visibility .25s;
+  }
+  .mobile-nav-overlay.open{ opacity:1; visibility:visible; }
+
+  .mobile-nav-panel{
+    position:fixed; top:0; right:0; bottom:0; width:min(340px, 84vw);
+    background:#fff; z-index:950; padding:26px 26px 30px;
+    transform: translateX(100%); transition: transform .3s var(--ease);
+    display:flex; flex-direction:column; overflow-y:auto;
+  }
+  .mobile-nav-overlay.open .mobile-nav-panel{ transform: translateX(0); }
+
+  .mn-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+  .mn-close{ width:38px; height:38px; display:flex; align-items:center; justify-content:center; color: var(--text); border-radius:50%; border:1px solid var(--line); }
+  .mn-close svg{ width:16px; height:16px; }
+
+  .mobile-nav-panel nav{ display:flex; flex-direction:column; gap:2px; margin-bottom:26px; }
+  .mobile-nav-panel nav a{ color: var(--text); font-size:15.5px; font-weight:500; padding:14px 6px; border-bottom:1px solid var(--line); }
+  .mobile-nav-panel nav a:hover, .mobile-nav-panel nav a.active{ color: var(--pink-dark); }
+
+  .mobile-nav-panel .portfolio-back{ justify-content:center; width:100%; padding:13px; margin-top:auto; }
+  .mobile-nav-panel .btn-primary{ width:100%; margin-top:6px; }
+
+  .hero{ padding-top: 8px; }
+  .hero-actions{ flex-direction:column; }
+  .hero-actions .btn{ width:100%; }
+  .hero-indicators{ gap:16px; flex-direction:column; align-items:flex-start; }
+  .hero-media .hm-badge{ position:static; margin-top:16px; max-width:none; }
+
+  .category-tabs{ overflow-x:auto; justify-content:flex-start; padding-bottom:4px; flex-wrap:nowrap; }
+  .category-tab{ flex-shrink:0; }
+
+  .featured-grid{ grid-template-columns: 1fr; }
+  .pro-grid{ grid-template-columns: 1fr 1fr; gap:14px; }
+
+  .booking-panel{ padding: 28px 22px; }
+  .pro-pick-grid{ grid-template-columns: 1fr; }
+  .slots-grid{ grid-template-columns: repeat(3, 1fr); }
+  .step-label{ display:none; }
+
+  .contact-form-card{ padding: 28px 22px; }
+  .form-row{ grid-template-columns: 1fr; }
+
+  .appt-toolbar{ flex-direction:column; align-items:stretch; }
+  .appt-filters{ overflow-x:auto; flex-wrap:nowrap; }
+  .appt-filter-btn{ flex-shrink:0; }
+
+  .cta-banner{ padding: 48px 28px; border-radius: var(--radius); }
+  .cta-banner .cta-actions{ flex-direction:column; width:100%; }
+  .cta-banner .cta-actions .btn{ width:100%; }
+
+  .footer-grid{ grid-template-columns: 1fr 1fr; gap:32px 24px; }
+  .footer-brand{ grid-column: 1 / -1; }
+  .footer-col:nth-child(4){ grid-column: auto; }
+  .footer-bottom{ flex-direction:column; align-items:flex-start; }
+}
+
+/* ---------------- ≤480px ---------------- */
+@media (max-width: 480px){
+  .header-inner{ height:68px; padding: 0 16px; }
+  .brand-text{ font-size:19px; }
+  .brand-mark{ width:38px; height:38px; }
+
+  .container{ padding: 0 16px; }
+  section{ padding: 56px 0; }
+  .section-head{ margin-bottom:34px; }
+
+  .btn-lg{ padding:15px 26px; font-size:13px; }
+
+  .hero-copy h1{ font-size: 32px; }
+
+  .service-card{ flex-direction:column; align-items:flex-start; text-align:left; }
+  .service-card .sc-cta{ align-self:stretch; }
+  .service-card .sc-cta .btn{ width:100%; }
+
+  .pro-grid{ grid-template-columns: 1fr 1fr; gap:12px; }
+
+  .calendar-grid{ gap:4px; }
+  .cal-day{ font-size:12px; border-radius:8px; }
+  .slots-grid{ grid-template-columns: repeat(2, 1fr); }
+
+  .confirm-actions{ flex-direction:column; width:100%; }
+  .confirm-actions .btn{ width:100%; }
+
+  .footer-grid{ grid-template-columns: 1fr; gap:30px; }
+  .footer-col:nth-child(4){ grid-column:auto; }
+}
+
+/* ---------------- ≤375px / 360px ---------------- */
+@media (max-width: 375px){
+  .brand-text{ font-size:17px; }
+  .portfolio-back span{ display:none; }
+  .portfolio-back{ padding:9px; }
+  .section-head h2{ font-size:26px; }
+  .pro-grid{ grid-template-columns: 1fr; }
+  .stepper{ gap:2px; }
+  .step-num{ width:34px; height:34px; font-size:12.5px; }
+  .booking-panel h2{ font-size:22px; }
+}
+
+/* ---------------- Auth pages ---------------- */
+@media (max-width: 900px){
+  .auth-visual{ display:none; }
+  .auth-form-side{ padding: 32px 20px; min-height: calc(100vh - var(--header-h)); }
+}
+
+/* ---------------- Guard against horizontal scroll ---------------- */
+html, body{ max-width: 100%; overflow-x: hidden; }

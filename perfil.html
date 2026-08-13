@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu perfil — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="perfil">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span>Meu perfil</div>
+      <span class="eyebrow">A sua conta</span>
+      <h1>Meu perfil</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <!-- Guest state -->
+      <div id="profile-guest" class="empty-state" style="display:none;">
+        <h3>Ainda não iniciou sessão</h3>
+        <p>Entre na sua conta para consultar e editar o seu perfil.</p>
+        <a href="login.html?next=perfil.html" class="btn btn-primary">Entrar na conta</a>
+      </div>
+
+      <!-- Profile state -->
+      <div id="profile-content" style="display:none;">
+        <div class="detail-grid">
+          <div>
+            <div class="card" style="background:#fff; border:1px solid var(--line); border-radius: var(--radius-lg); padding:26px 24px; text-align:center;">
+              <div class="avatar-lg" style="margin:0 auto 16px;" id="avatar-initials">--</div>
+              <h3 style="font-family: var(--font-head); font-size:20px;">Olá, <span id="greet-nome">Cliente</span></h3>
+              <p class="text-gray" style="font-size:13px; margin-top:4px;">Cliente Lumière</p>
+              <button type="button" class="btn btn-outline btn-block" id="logout-btn" style="margin-top:22px;">Terminar sessão</button>
+            </div>
+            <div class="profile-stats">
+              <div class="profile-stat"><strong id="stat-total">0</strong><span>Agendamentos</span></div>
+              <div class="profile-stat"><strong id="stat-concluidos">0</strong><span>Concluídos</span></div>
+              <div class="profile-stat"><strong id="stat-proximo">—</strong><span>Próxima visita</span></div>
+            </div>
+            <a href="agendamentos.html" class="btn btn-primary btn-block" style="margin-top:14px;">Ver meus agendamentos</a>
+          </div>
+
+          <div class="card" style="background:#fff; border:1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 30px 34px;">
+            <h3 style="font-family: var(--font-head); font-size:19px; margin-bottom:6px;">Dados pessoais</h3>
+            <p class="text-gray" style="font-size:13px; margin-bottom:26px;">Mantenha os seus dados atualizados para uma melhor experiência.</p>
+
+            <form id="profile-form" novalidate>
+              <div class="field" id="field-nome">
+                <label for="p-nome">Nome completo</label>
+                <input type="text" id="p-nome">
+                <span class="error-msg">Introduza o seu nome completo.</span>
+              </div>
+              <div class="form-row">
+                <div class="field" id="field-telefone">
+                  <label for="p-telefone">Telefone</label>
+                  <input type="tel" id="p-telefone">
+                  <span class="error-msg">Introduza um telefone válido.</span>
+                </div>
+                <div class="field" id="field-email">
+                  <label for="p-email">E-mail</label>
+                  <input type="email" id="p-email">
+                  <span class="error-msg">Introduza um e-mail válido.</span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Guardar alterações</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+<script>
+  initShell('perfil');
+  initProfilePage();
+</script>
+</body>
+</html>

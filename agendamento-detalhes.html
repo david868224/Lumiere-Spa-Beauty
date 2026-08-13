@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalhes do agendamento — Lumière Spa & Beauty</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="agendamentos">
+
+<div id="header-root"></div>
+
+<main>
+  <section class="page-hero" style="padding-bottom:0;">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span class="sep">/</span><a href="agendamentos.html">Meus agendamentos</a><span class="sep">/</span><span id="crumb-codigo">...</span></div>
+    </div>
+  </section>
+
+  <section style="padding-top:56px;">
+    <div class="container">
+      <div class="detail-grid" id="detail-wrap"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-root"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="appointments.js"></script>
+<script>
+  initShell('agendamentos');
+  initAppointmentDetailsPage();
+</script>
+</body>
+</html>
