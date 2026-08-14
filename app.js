@@ -60,7 +60,7 @@ function renderHeader(activePage){
         <nav class="main-nav" aria-label="Navegação principal">${navHtml}</nav>
 
         <div class="header-actions">
-          <a href="../index.html" class="portfolio-back desktop-only">
+          <a href="https://david868224.github.io/David/" class="portfolio-back desktop-only">
             ${ICON_ARROW_LEFT}<span>Voltar ao Portfólio</span>
           </a>
           ${userAreaDesktop}
@@ -80,7 +80,7 @@ function renderHeader(activePage){
           ${session ? `<a href="perfil.html">Meu perfil</a><a href="agendamentos.html">Meus agendamentos</a>` : `<a href="login.html">Entrar</a>`}
         </nav>
         <a href="agendamento.html" class="btn btn-primary btn-block">Agendar agora</a>
-        <a href="../index.html" class="portfolio-back">
+        <a href="https://david868224.github.io/David/" class="portfolio-back">
           ${ICON_ARROW_LEFT}<span>Voltar ao Portfólio</span>
         </a>
       </div>
@@ -134,7 +134,7 @@ function renderFooter(){
 
         <div class="footer-bottom">
           <span>© <span id="footer-year"></span> Lumière Spa &amp; Beauty. Projeto de portfólio front-end — dados fictícios.</span>
-          <a href="../index.html" class="footer-portfolio-back">
+          <a href="https://david868224.github.io/David/" class="footer-portfolio-back">
             ${ICON_ARROW_LEFT} Voltar ao Portfólio
           </a>
         </div>
